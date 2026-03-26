@@ -1,41 +1,51 @@
-# Comprehensive Documentation
+# DownloadLibrary.ps1 Documentation
 
-## Project Overview
-This project provides a framework for interacting with SharePoint services and data. It allows developers to seamlessly integrate SharePoint functionalities within applications.
+## Overview
+The `DownloadLibrary.ps1` PowerShell script is designed to facilitate the download of libraries and resources from specified sources easily and efficiently.
 
 ## Features
-- Easy authentication and authorization process.
-- CRUD operations for SharePoint lists and libraries.
-- Support for both REST API and CSOM.
-- Extensive logging for tracking purposes.
+- **Download Multiple Libraries**: Allows downloading of various libraries in one go.
+- **Custom Download Locations**: Users can specify where to store the downloaded libraries.
+- **Logging**: Maintains a log of all downloads for tracking purposes.
+- **Error Handling**: Robust error handling to manage download failures gracefully.
 
 ## Installation
-To install the framework, use the following command:
-
-```bash
-npm install sharepoint-framework
-```
+1. **Prerequisites**: Ensure you have PowerShell 5.1 or later installed on your system.
+2. **Download the Script**: You can clone the repository or download the `DownloadLibrary.ps1` file directly.
+3. **Run the Script**: Open PowerShell and navigate to the directory where the script is located, then run:
+   ```powershell
+   .\DownloadLibrary.ps1
+   ```
 
 ## Usage
-Here's a quick example of how to use the framework:
-
-```javascript
-import { SharePoint } from 'sharepoint-framework';
-
-const sp = new SharePoint({
-    siteUrl: 'https://yoursharepointsite.com',
-    username: 'your-username',
-    password: 'your-password'
-});
-
-// Fetching a SharePoint list
-sp.list('ListName').get().then(data => {
-    console.log(data);
-});
+To use the script, invoke it with the following syntax:
+```powershell
+.
+DownloadLibrary.ps1 -Libraries "Library1,Library2" -Destination "C:\Libraries"
 ```
 
-## Contribution
-We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING.md) for more information.
+## Examples
+1. **Download Specific Libraries**:
+   ```powershell
+   .\DownloadLibrary.ps1 -Libraries "LibraryA,LibraryB" -Destination "C:\MyLibraries"
+   ```
 
-## License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+2. **Set Custom Log File**:
+   ```powershell
+   .\DownloadLibrary.ps1 -Libraries "LibraryC" -Destination "C:\MyLibraries" -LogFile "C:\MyLibraries\download.log"
+   ```
+
+## Troubleshooting
+- If you encounter issues, check the log file specified in the parameters. Look for error messages and stack traces that can provide hints on what went wrong.
+- Ensure that your internet connection is stable and try again.
+
+## Security Information
+- Always review scripts before running them, especially those downloaded from the internet.
+- Ensure your PowerShell execution policy allows running scripts:  
+   ```powershell
+   Set-ExecutionPolicy RemoteSigned
+   ```
+- It is recommended to run scripts in a controlled environment, especially on production servers.
+
+## Contributing
+We welcome contributions to improve this documentation or the script itself. Please feel free to submit issues or pull requests!
